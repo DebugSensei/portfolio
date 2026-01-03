@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug_Sensei — Senior Backend & Systems Engineer</title>
+    <meta name="description" content="5+ years of engineering excellence. Python, Go, Node.js, Kubernetes. Building scalable backend systems.">
+    
+    <meta property="og:title" content="Debug_Sensei — Senior Backend Engineer">
+    <meta property="og:description" content="5+ years building scalable backend systems. Python, Go, Node.js, K8s.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #050505; --bg-secondary: #0a0a0a; --bg-card: #111111;
+            --text-primary: #ffffff; --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6; --accent-green: #10b981; --accent-purple: #8b5cf6;
+            --border-color: #1e1e1e; --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+        * { scrollbar-width: thin; scrollbar-color: var(--accent-blue) var(--bg-secondary); }
+        body {
+            font-family: var(--font-sans); background: var(--bg-primary);
+            background-image: radial-gradient(#1e293b 0.5px, transparent 0.5px);
+            background-size: 32px 32px; color: var(--text-primary);
+            line-height: 1.6; overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 100px 0; }
+        .section-title { font-family: var(--font-mono); font-size: 14px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+        .section-heading { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 48px; }
+
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 0; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--text-primary); text-decoration: none; letter-spacing: -1px; }
+        .logo span { color: var(--accent-blue); }
+        nav { display: flex; gap: 32px; }
+        nav a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+        nav a:hover { color: var(--text-primary); }
+        .hire-btn { background: var(--accent-blue); color: white; padding: 10px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .hero-content h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; }
+        .hero-content h1 span { 
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); 
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle { font-size: 20px; color: var(--text-secondary); margin-bottom: 24px; }
+        .status-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 100px; font-family: var(--font-mono); font-size: 13px; color: var(--accent-green); margin-bottom: 32px; }
+        .status-dot { width: 8px; height: 8px; background: var(--accent-green); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+        .metric-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; text-align: center; backdrop-filter: blur(10px); }
+        .metric-value { font-size: 32px; font-weight: 700; color: var(--accent-blue); font-family: var(--font-mono); }
+        .metric-label { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+        .terminal { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); }
+        .terminal-header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border-color); }
+        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-dot.red { background: #ef4444; } .terminal-dot.yellow { background: #eab308; } .terminal-dot.green { background: #22c55e; }
+        .terminal-body { padding: 24px; font-family: var(--font-mono); font-size: 14px; min-height: 320px; max-height: 400px; overflow-y: auto; }
+        .terminal-line { margin-bottom: 8px; opacity: 0; animation: fadeIn 0.3s forwards; }
+        .terminal-line .command { color: var(--text-primary); } .terminal-line .output { color: var(--text-secondary); }
+        .terminal-line .success { color: var(--accent-green); } .terminal-line .info { color: var(--accent-blue); }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .cursor { display: inline-block; width: 10px; height: 18px; background: var(--accent-green); animation: blink 1s infinite; vertical-align: text-bottom; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        .terminal-input-line { display: flex; align-items: center; margin-top: 8px; }
+        .terminal-prompt { color: var(--accent-green); margin-right: 8px; }
+        .terminal-input { background: transparent; border: none; outline: none; color: var(--text-primary); font-family: var(--font-mono); font-size: 14px; flex: 1; caret-color: var(--accent-green); }
+        .terminal-input::placeholder { color: var(--text-secondary); opacity: 0.5; }
+
+        .projects { background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(5px); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
+        .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; transition: all 0.3s; position: relative; }
+        .project-card:hover { transform: translateY(-4px); border-color: var(--accent-blue); box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2); }
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .project-name { font-size: 24px; font-weight: 700; }
+        .project-role { font-family: var(--font-mono); font-size: 11px; color: var(--accent-green); background: rgba(16, 185, 129, 0.1); padding: 2px 10px; border-radius: 100px; margin-left: 12px; }
+        .project-desc { color: var(--text-secondary); margin-bottom: 24px; font-size: 15px; }
+        .tag { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); margin-right: 4px; margin-bottom: 8px; display: inline-block; }
+        .project-link { color: var(--text-secondary); transition: color 0.2s; }
+        .project-link:hover { color: var(--accent-blue); }
+        .deep-dive-btn { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue); background: none; border: none; cursor: pointer; padding: 0; transition: color 0.2s; }
+        .deep-dive-btn:hover { color: white; text-decoration: underline; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .skill-category { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; }
+        .skill-category-title { font-family: var(--font-mono); font-size: 14px; color: var(--accent-blue); margin-bottom: 16px; }
+        .skill-item { font-size: 12px; padding: 6px 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; margin-right: 4px; margin-bottom: 8px; display: inline-block; }
+        .skill-item.expert { border-color: var(--accent-green); }
+
+        .timeline-list { position: relative; padding-left: 32px; max-width: 800px; }
+        .timeline-list::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border-color); }
+        .timeline-item { position: relative; padding-bottom: 48px; }
+        .timeline-item::before { content: ''; position: absolute; left: -32px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-primary); border: 3px solid var(--accent-blue); }
+        .timeline-item:first-child::before { border-color: var(--accent-green); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
+        .timeline-date { font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue); margin-bottom: 4px; }
+        .timeline-company { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+        .timeline-role { color: var(--text-secondary); font-size: 14px; margin-bottom: 12px; }
+        .timeline-achievements li { list-style: none; position: relative; padding-left: 20px; margin-bottom: 6px; color: var(--text-secondary); font-size: 15px; }
+        .timeline-achievements li::before { content: '→'; position: absolute; left: 0; color: var(--accent-green); }
+
+        .contact { text-align: center; }
+        .contact-heading { font-size: clamp(32px, 5vw, 56px); font-weight: 700; margin-bottom: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background: var(--accent-blue); color: white; }
+        .btn-secondary { background: var(--bg-card); color: white; border: 1px solid var(--border-color); }
+        .btn:hover { transform: translateY(-2px); border-color: var(--accent-blue); }
+        .contact-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+
+        footer { padding: 60px 0; border-top: 1px solid var(--border-color); text-align: center; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+
+        /* Modal Styles */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: var(--bg-card); border: 1px solid var(--accent-blue); border-radius: 16px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 40px; position: relative; scrollbar-width: thin; scrollbar-color: var(--accent-blue) var(--bg-secondary); }
+        .modal-content::-webkit-scrollbar { width: 6px; }
+        .modal-content::-webkit-scrollbar-track { background: var(--bg-secondary); border-radius: 3px; }
+        .modal-content::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple)); border-radius: 3px; }
+        .close-modal { position: absolute; top: 20px; right: 20px; color: var(--text-secondary); cursor: pointer; font-size: 24px; }
+        .modal-header h3 { font-size: 28px; margin-bottom: 10px; color: var(--accent-blue); }
+        .modal-body h4 { font-family: var(--font-mono); color: var(--accent-green); margin: 20px 0 10px; text-transform: uppercase; font-size: 14px; }
+        .modal-body p { color: var(--text-secondary); margin-bottom: 15px; }
+        .modal-body ul { margin-left: 20px; color: var(--text-secondary); }
+        .modal-body li { margin-bottom: 10px; }
+        .arch-box { background: #000; border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; font-family: var(--font-mono); font-size: 13px; color: var(--accent-blue); line-height: 1.4; margin: 15px 0; }
+
+        #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent-green); color: black; padding: 10px 20px; border-radius: 6px; font-weight: 700; transition: transform 0.3s; z-index: 1100; }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } nav { display: none; } .metrics-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Debug<span>_</span>Sensei</a>
+            <nav>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="hire-btn">Hire Me</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        SYSTEM_STATUS: AVAILABLE_FOR_HIRE
+                    </div>
+                    <h1>Ivan <span>Poda</span></h1>
+                    <p class="hero-subtitle">Senior Backend & Systems Engineer</p>
+                    <p style="color: var(--text-secondary); max-width: 480px; margin-bottom: 30px;">
+                        Building scalable backend systems, designing microservices architecture, 
+                        and turning complex requirements into clean, efficient code.
+                    </p>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="metric-value">5+</div><div class="metric-label">Years Experience</div></div>
+                        <div class="metric-card"><div class="metric-value">50+</div><div class="metric-label">Deployments</div></div>
+                        <div class="metric-card"><div class="metric-value">30%</div><div class="metric-label">Latency Reduced</div></div>
+                    </div>
+                </div>
+                <div class="terminal" onclick="document.getElementById('terminalInput').focus()">
+                    <div class="terminal-header"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><span class="terminal-title">ivan@core ~ zsh</span></div>
+                    <div class="terminal-body" id="terminal"></div>
+                    <div class="terminal-input-line" style="padding: 0 24px 24px;">
+                        <span class="terminal-prompt">$</span>
+                        <input type="text" class="terminal-input" id="terminalInput" placeholder="type 'help' for commands..." autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section projects" id="projects">
+        <div class="container">
+            <p class="section-title">// Featured Cases</p>
+            <h2 class="section-heading fade-in">Production Systems</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-name">mixora.market <span class="project-role">Product Architect</span></h3>
+                        <a href="https://mixora.market" target="_blank" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        </a>
+                    </div>
+                    <p class="project-desc">AI-powered B2C marketplace built from scratch. Automated the entire flow from design generation to manufacturing.</p>
+                    <div class="project-tags">
+                        <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI</span><span class="tag">Cloudinary</span>
+                    </div>
+                    <button class="deep-dive-btn" onclick="openModal('mixora')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Technical Deep Dive
+                    </button>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-name">aivilon.com <span class="project-role">Lead Backend</span></h3>
+                        <a href="https://www.aivilon.com/" target="_blank" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        </a>
+                    </div>
+                    <p class="project-desc">Real-time computer vision analytics for retail. Processing raw RTSP streams into actionable business insights.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span><span class="tag">RTSP Streaming</span><span class="tag">OpenCV</span><span class="tag">Neural Networks</span>
+                    </div>
+                    <button class="deep-dive-btn" onclick="openModal('aivilon')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Technical Deep Dive
+                    </button>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-name">KanGram <span class="project-role">Backend Architect</span></h3>
+                        <a href="https://t.me/KanGramBot" target="_blank" class="project-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </a>
+                    </div>
+                    <p class="project-desc">Full-featured task tracker for Telegram groups. RBAC, media attachments, custom statuses, and cross-chat management.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span><span class="tag">Aiogram 3</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span>
+                    </div>
+                    <button class="deep-dive-btn" onclick="openModal('kangram')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Technical Deep Dive
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <section class="section" id="skills">
+        <div class="container">
+            <p class="section-title">// Technical Matrix</p>
+            <h2 class="section-heading fade-in">Full Skillset</h2>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Languages</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">Python</span><span class="skill-item expert">Go</span><span class="skill-item expert">TypeScript</span><span class="skill-item">JavaScript</span><span class="skill-item expert">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Backend & APIs</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">Node.js</span><span class="skill-item expert">Express.js</span><span class="skill-item expert">REST API</span><span class="skill-item expert">JWT</span><span class="skill-item">GraphQL</span><span class="skill-item">Passport.js</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Frontend</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">React</span><span class="skill-item">Next.js</span><span class="skill-item">Tailwind CSS</span><span class="skill-item">Framer Motion</span><span class="skill-item">Vite</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Databases & ORM</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">PostgreSQL</span><span class="skill-item expert">MySQL</span><span class="skill-item expert">MongoDB</span><span class="skill-item expert">Redis</span><span class="skill-item expert">TypeORM</span><span class="skill-item">SQLite</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">DevOps & Cloud</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">Docker</span><span class="skill-item expert">Kubernetes</span><span class="skill-item expert">CI/CD</span><span class="skill-item expert">Google Cloud</span><span class="skill-item expert">Nginx</span><span class="skill-item expert">Linux</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Architecture</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">Microservices</span><span class="skill-item expert">SOLID</span><span class="skill-item expert">DRY</span><span class="skill-item expert">OOP</span><span class="skill-item">Event-Driven</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Bot & Integrations</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">Telegram API</span><span class="skill-item expert">Discord API</span><span class="skill-item expert">OpenAI API</span><span class="skill-item expert">Webhooks</span><span class="skill-item">Cloudinary</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="skill-category-title">Business</h3>
+                    <div class="skill-list">
+                        <span class="skill-item expert">P2P</span><span class="skill-item expert">B2B</span><span class="skill-item expert">B2C</span><span class="skill-item expert">Automation</span><span class="skill-item expert">Payment Systems</span><span class="skill-item">OAuth 2.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section timeline" id="experience">
+        <div class="container">
+            <p class="section-title">// Experience Log</p>
+            <h2 class="section-heading fade-in">Engineering Timeline</h2>
+            <div class="timeline-list">
+                <div class="timeline-item fade-in">
+                    <p class="timeline-date">Apr 2024 — Present</p>
+                    <h3 class="timeline-company">KanGram</h3>
+                    <p class="timeline-role">Backend Developer (Consulting)</p>
+                    <ul class="timeline-achievements">
+                        <li>Architected a full-featured Telegram task tracker bot using Python and Aiogram 3</li>
+                        <li>Implemented RBAC system — task creators control editing, assignees receive notifications</li>
+                        <li>Built media pipeline with auto-attachment of photos/videos/documents to tasks</li>
+                        <li>Designed multi-chat state management — users manage tasks from private bot chat</li>
+                        <li>Created custom status boards with auto-generated prefixes per group (e.g., KGP-1, DST-2)</li>
+                        <li>Deployed with Docker, PostgreSQL, Redis caching, and CI/CD automation</li>
+                    </ul>
+                </div>
+                <div class="timeline-item fade-in">
+                    <p class="timeline-date">Jan 2024 — Nov 2025</p>
+                    <h3 class="timeline-company">Mesto</h3>
+                    <p class="timeline-role">Backend Developer</p>
+                    <ul class="timeline-achievements">
+                        <li>Engineered a high-load Job Board system using TypeScript, Node.js, and TypeORM</li>
+                        <li>Architected a scalable database schema in PostgreSQL for efficient management of job listings and user data</li>
+                        <li>Implemented a high-performance filtering and search engine to handle complex multi-criteria queries</li>
+                        <li>Orchestrated integrations with multiple external APIs for automated real-time job data collection</li>
+                        <li>Optimized database performance, significantly reducing response times for heavy data-fetching operations</li>
+                    </ul>
+                </div>
+                <div class="timeline-item fade-in">
+                    <p class="timeline-date">Jun 2022 — May 2024</p>
+                    <h3 class="timeline-company">Retrospect</h3>
+                    <p class="timeline-role">Backend Developer</p>
+                    <ul class="timeline-achievements">
+                        <li>Developed fintech application for expense/income accounting</li>
+                        <li>Reduced API latency by 30% via query optimization</li>
+                        <li>Implemented secure JWT authorization and SOLID-compliant REST API</li>
+                    </ul>
+                </div>
+                <div class="timeline-item fade-in">
+                    <p class="timeline-date">Dec 2019 — May 2022</p>
+                    <h3 class="timeline-company">BotTech Solutions</h3>
+                    <p class="timeline-role">Chatbot Developer</p>
+                    <ul class="timeline-achievements">
+                        <li>Created enterprise-grade Telegram and Discord bot ecosystems using Python and MongoDB</li>
+                        <li>Integrated automated payment solutions and secure third-party API gateways</li>
+                        <li>Orchestrated deployment workflows via Kubernetes to ensure 24/7 uptime for bot fleets</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <p class="section-title fade-in">// Init Connection</p>
+            <h2 class="contact-heading fade-in">Let's Build Something</h2>
+            <div class="contact-buttons fade-in">
+                <a href="https://t.me/Ivan_Poda" target="_blank" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    Telegram
+                </a>
+                <a href="https://www.linkedin.com/in/ivan-poda/" target="_blank" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/DebugSensei" target="_blank" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-4.51-2-7-2"/></svg>
+                    GitHub
+                </a>
+                <button class="btn btn-secondary" onclick="copyEmail()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy Email
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-terminal"><span>debug_sensei@2026</span>:~/portfolio$ sudo shutdown -h now_</p>
+        </div>
+    </footer>
+
+    <div id="toast">Copied to clipboard!</div>
+
+    <script>
+        const projectData = {
+            mixora: {
+                title: "Mixora.market: AI-Driven Commerce Platform",
+                arch: "React SPA → Express.js API → PostgreSQL + Cloudinary → OpenAI DALL-E 3 → Printify POD",
+                body: `
+                    <h4>Tech Stack:</h4>
+                    <p><strong>Backend:</strong> Node.js 20, Express.js 4.18, PostgreSQL 16, JWT + Refresh Tokens, Passport.js (OAuth), Helmet, Rate Limiter, Swagger 6.2</p>
+                    <p><strong>Frontend:</strong> React 18.2, Vite 4.2, Valtio 1.10 (state), Framer Motion 10.9, Fabric.js 5.3, Tailwind CSS 3.3</p>
+                    <p><strong>DevOps:</strong> Docker + Docker Compose, Nginx (reverse proxy + SSL), Multi-stage builds</p>
+                    
+                    <h4>2D Canvas Designer (Fabric.js):</h4>
+                    <ul>
+                        <li><strong>Multi-Layer Canvas:</strong> 700×730px canvas with dynamic Print Area (213×284px) — supports text, images, drag & drop, rotation 360°, multi-select.</li>
+                        <li><strong>Undo/Redo System:</strong> Full history with 50-state snapshots via custom Layer Manager.</li>
+                        <li><strong>Multi-Variant Designs:</strong> Different designs per color variant (e.g., "White_front", "Black_front") stored in JSONB.</li>
+                        <li><strong>PNG Export:</strong> Canvas → PNG → Cloudinary → Printify ready.</li>
+                    </ul>
+                    
+                    <h4>Backend Architecture:</h4>
+                    <ul>
+                        <li><strong>Modular Structure:</strong> Controllers → Routes → Models → Middleware pattern. 13 pages, 40+ components.</li>
+                        <li><strong>JWT Dual Token:</strong> Access (15 min) + Refresh (7 days) stored in PostgreSQL with CASCADE delete.</li>
+                        <li><strong>OAuth:</strong> Google + Facebook via Passport.js strategies.</li>
+                        <li><strong>JSONB Design Storage:</strong> Complex multi-layer designs with position, rotation, scale per layer.</li>
+                        <li><strong>Order Pipeline:</strong> pending → processing → printing → shipped → delivered status tracking.</li>
+                    </ul>
+                    
+                    <h4>Security & Performance:</h4>
+                    <ul>
+                        <li>Helmet (security headers) + bcrypt (password hashing) + Rate Limiter (DDoS protection)</li>
+                        <li>Cloudinary CDN for image transformations and global caching</li>
+                        <li>Database indexes on users(email), users(oauth_provider, oauth_id)</li>
+                    </ul>
+                    
+                    <h4>Impact:</h4>
+                    <p>End-to-end automation: User designs → AI generation → Print-on-demand → Fulfillment. Zero manual intervention.</p>
+                `
+            },
+            aivilon: {
+                title: "Aivilon: Real-time Video Intelligence Pipeline",
+                arch: "RTSP Camera -> Processing Proxy -> Neural Engine -> PostgreSQL Analytics -> Webhook",
+                body: `
+                    <h4>Engineered Challenges:</h4>
+                    <ul>
+                        <li><strong>Stream Stability:</strong> Designed a lightweight Python proxy to handle concurrent RTSP streams with near-zero frame loss.</li>
+                        <li><strong>Data Aggregation Layer:</strong> Created a middleware to transform raw detections into structured business sessions.</li>
+                        <li><strong>System Observability:</strong> Built a custom Heartbeat monitoring system to track camera health and alert via WebSockets.</li>
+                    </ul>
+                    <h4>Core Backend Impact:</h4>
+                    <p>Turned raw video data into a high-performance analytics dashboard for business efficiency.</p>
+                `
+            },
+            kangram: {
+                title: "KanGram: Telegram-Native Task Management",
+                arch: "Telegram API -> Aiogram 3 -> Command Router -> PostgreSQL -> Redis Cache -> Notifications",
+                body: `
+                    <h4>Engineered Challenges:</h4>
+                    <ul>
+                        <li><strong>RBAC System:</strong> Built role-based access control — only task creators can edit/delete, assignees receive notifications.</li>
+                        <li><strong>Media Pipeline:</strong> Implemented auto-attachment of photos/videos/documents to tasks with 5-minute window detection.</li>
+                        <li><strong>Cross-Chat State:</strong> Designed "active chat" system allowing users to manage tasks from private chat with the bot.</li>
+                        <li><strong>Custom Statuses:</strong> Each group has its own board with configurable statuses and auto-generated task prefixes.</li>
+                    </ul>
+                    <h4>Core Backend Impact:</h4>
+                    <p>Replaced external tools (Trello, Jira) with a native Telegram experience — zero context switching for teams.</p>
+                    <h4>Key Commands:</h4>
+                    <p style="font-family: var(--font-mono); font-size: 12px;">/addtask, /tasks, /mytasks, /setstatus, /edittask, /change_assignee, /chats</p>
+                `
+            }
+        };
+
+        function openModal(id) {
+            const data = projectData[id];
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <div class="modal-header"><h3>${data.title}</h3></div>
+                <div class="modal-body">
+                    <h4>High-Level Architecture</h4>
+                    <div class="arch-box">${data.arch}</div>
+                    ${data.body}
+                </div>
+            `;
+            document.getElementById('modalOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        const terminal = document.getElementById('terminal');
+        const terminalInput = document.getElementById('terminalInput');
+        
+        const commands = {
+            help: () => [
+                { type: 'info', text: '╔══════════════════════════════════════╗' },
+                { type: 'info', text: '║       AVAILABLE COMMANDS             ║' },
+                { type: 'info', text: '╠══════════════════════════════════════╣' },
+                { type: 'output', text: '║  help     — show this menu           ║' },
+                { type: 'output', text: '║  about    — about me                 ║' },
+                { type: 'output', text: '║  skills   — my tech stack            ║' },
+                { type: 'output', text: '║  projects — featured projects        ║' },
+                { type: 'output', text: '║  contact  — how to reach me          ║' },
+                { type: 'output', text: '║  clear    — clear terminal           ║' },
+                { type: 'info', text: '╚══════════════════════════════════════╝' }
+            ],
+            about: () => [
+                { type: 'success', text: '┌─ ABOUT ME ─────────────────────────────┐' },
+                { type: 'output', text: '│ Software developer with 5+ years of    │' },
+                { type: 'output', text: '│ experience in Python, TypeScript & Go. │' },
+                { type: 'output', text: '│                                        │' },
+                { type: 'output', text: '│ For the last 2 years developing        │' },
+                { type: 'output', text: '│ full-stack projects using Node.js,     │' },
+                { type: 'output', text: '│ including AI integration via OpenAI.   │' },
+                { type: 'success', text: '└────────────────────────────────────────┘' },
+                { type: 'info', text: '' },
+                { type: 'info', text: '→ Languages: Python, Go, TypeScript' },
+                { type: 'info', text: '→ Stack: Docker, K8s, PostgreSQL, MongoDB' },
+                { type: 'info', text: '→ Backend: Node.js, Express, JWT, TypeORM' },
+                { type: 'info', text: '→ Principles: OOP, SOLID, Microservices' }
+            ],
+            skills: () => [
+                { type: 'success', text: '── TECH STACK ──' },
+                { type: 'info', text: 'Languages:' },
+                { type: 'output', text: '  Python • Go • TypeScript • JavaScript • SQL' },
+                { type: 'info', text: 'Backend:' },
+                { type: 'output', text: '  Node.js • Express • REST API • JWT • GraphQL' },
+                { type: 'info', text: 'Databases:' },
+                { type: 'output', text: '  PostgreSQL • MongoDB • MySQL • Redis • TypeORM' },
+                { type: 'info', text: 'DevOps:' },
+                { type: 'output', text: '  Docker • Kubernetes • CI/CD • GCP • Nginx • Linux' },
+                { type: 'info', text: 'Integrations:' },
+                { type: 'output', text: '  OpenAI API • Telegram API • Discord API • Webhooks' }
+            ],
+            projects: () => [
+                { type: 'success', text: '── FEATURED PROJECTS ──' },
+                { type: 'info', text: '' },
+                { type: 'info', text: '1. mixora.market' },
+                { type: 'output', text: '   AI-powered B2C marketplace with print-on-demand' },
+                { type: 'output', text: '   Stack: Node.js, React, PostgreSQL, OpenAI, Printify' },
+                { type: 'info', text: '' },
+                { type: 'info', text: '2. aivilon.com' },
+                { type: 'output', text: '   Real-time computer vision analytics platform' },
+                { type: 'output', text: '   Stack: Python, RTSP, OpenCV, Neural Networks' },
+                { type: 'info', text: '' },
+                { type: 'info', text: '3. @KanGramBot' },
+                { type: 'output', text: '   Task tracker for Telegram groups' },
+                { type: 'output', text: '   Stack: Python, Aiogram 3, PostgreSQL, Redis' }
+            ],
+            contact: () => [
+                { type: 'success', text: '── CONTACT ──' },
+                { type: 'info', text: '' },
+                { type: 'output', text: '📧 Email: debugsenseirbx@gmail.com' },
+                { type: 'output', text: '💬 Telegram: @Ivan_Poda' },
+                { type: 'output', text: '💼 LinkedIn: linkedin.com/in/ivan-poda' },
+                { type: 'output', text: '🐙 GitHub: github.com/DebugSensei' },
+                { type: 'info', text: '' },
+                { type: 'success', text: '→ Available for hire!' }
+            ],
+            clear: () => {
+                terminal.innerHTML = '';
+                return [];
+            }
+        };
+
+        function addLine(type, text) {
+            const div = document.createElement('div');
+            div.className = 'terminal-line';
+            div.style.opacity = '1';
+            const span = document.createElement('span');
+            span.className = type;
+            span.textContent = text;
+            div.appendChild(span);
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function processCommand(cmd) {
+            const trimmed = cmd.trim().toLowerCase();
+            addLine('command', `$ ${cmd}`);
+            
+            if (trimmed === '') return;
+            
+            if (commands[trimmed]) {
+                const output = commands[trimmed]();
+                output.forEach(line => addLine(line.type, line.text));
+            } else {
+                addLine('output', `Command not found: ${trimmed}`);
+                addLine('info', `Type 'help' for available commands`);
+            }
+        }
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                processCommand(terminalInput.value);
+                terminalInput.value = '';
+            }
+        });
+
+        // Boot sequence
+        const bootLines = [
+            { type: 'command', text: '> init debug_sensei_core...' },
+            { type: 'output', text: '  Initializing system components...' },
+            { type: 'command', text: '> loading_modules: [python, go, nodejs, k8s]' },
+            { type: 'success', text: '  ✓ All modules loaded successfully' },
+            { type: 'command', text: '> scanning_experience...' },
+            { type: 'info', text: '  → 5+ years of engineering found' },
+            { type: 'info', text: '  → 50+ production deployments detected' },
+            { type: 'success', text: '> System ready.' },
+            { type: 'info', text: '' },
+            { type: 'output', text: "Type 'help' for available commands" }
+        ];
+
+        let bootIndex = 0;
+        function runBoot() {
+            if (bootIndex >= bootLines.length) return;
+            const line = bootLines[bootIndex];
+            addLine(line.type, line.text);
+            bootIndex++;
+            setTimeout(runBoot, 120);
+        }
+        setTimeout(runBoot, 500);
+
+        function copyEmail() {
+            navigator.clipboard.writeText('debugsenseirbx@gmail.com');
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
