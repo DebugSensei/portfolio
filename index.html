@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ivan Poda — Backend & AI / Computer Vision Developer</title>
-    <meta name="description" content="4+ years building AI-powered systems: real-time computer vision, generative AI bots, e-commerce automation, and large-scale data pipelines. Python, Node.js, OpenCV, React.">
+    <title>Ivan Poda - Backend & AI / Computer Vision Developer</title>
+    <meta name="description" content="4+ years building AI-powered systems: real-time computer vision, generative AI bots, e-commerce automation, and large-scale data pipelines. Python, TypeScript, OpenCV, React.">
 
     <meta property="og:title" content="Ivan Poda — Backend & AI / Computer Vision Developer">
-    <meta property="og:description" content="Real-time computer vision, generative AI bots, e-commerce automation. Python, Node.js, OpenCV, React.">
+    <meta property="og:description" content="Real-time computer vision, generative AI bots, e-commerce automation. Python, TypeScript, OpenCV, React.">
     <meta property="og:type" content="website">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,6 @@
         .section-heading { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; }
         .section-sub { color: var(--text-secondary); max-width: 560px; margin-bottom: 48px; }
 
-        /* header */
         header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 0; background: rgba(5,5,5,0.72); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-color); }
         .header-content { display: flex; justify-content: space-between; align-items: center; }
         .logo { font-family: var(--font-mono); font-size: 17px; font-weight: 700; text-decoration: none; letter-spacing: -0.5px; }
@@ -63,7 +62,6 @@
         .hire-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(52,224,161,0.25); }
         @media (max-width: 760px) { nav { display: none; } }
 
-        /* hero */
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 90px; }
         .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
         .status { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); border: 1px solid var(--border-color); background: var(--bg-secondary); padding: 7px 14px; border-radius: 999px; margin-bottom: 26px; letter-spacing: 1px; }
@@ -83,7 +81,6 @@
         .stat .num span { color: var(--accent); }
         .stat .lbl { font-size: 13px; color: var(--text-dim); }
 
-        /* terminal */
         .terminal { background: #0b0c0e; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
         .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #111317; border-bottom: 1px solid var(--border-color); }
         .term-bar .d { width: 11px; height: 11px; border-radius: 50%; }
@@ -98,7 +95,6 @@
 
         @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .terminal { order: 2; } }
 
-        /* projects */
         .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
         .proj { display: block; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 26px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
         .proj::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.25s; }
@@ -119,14 +115,12 @@
         .badge.shipped { color: var(--accent-purple); border-color: rgba(160,107,255,0.3); background: rgba(160,107,255,0.07); }
         @media (max-width: 760px) { .proj-grid { grid-template-columns: 1fr; } }
 
-        /* skills */
         .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
         .skill-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; }
         .skill-card h4 { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
         .skill-card .items { display: flex; flex-wrap: wrap; gap: 7px; }
         @media (max-width: 760px) { .skills-grid { grid-template-columns: 1fr; } }
 
-        /* timeline */
         .timeline { border-left: 1px solid var(--border-color); margin-left: 6px; }
         .tl-item { position: relative; padding: 0 0 36px 30px; }
         .tl-item::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
@@ -136,7 +130,6 @@
         .tl-item .sub { font-size: 13px; color: var(--accent); font-family: var(--font-mono); margin-bottom: 8px; }
         .tl-item p { color: var(--text-secondary); font-size: 14.5px; }
 
-        /* contact */
         .contact { text-align: center; }
         .contact .section-heading { margin-bottom: 16px; }
         .contact p { color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; }
@@ -163,13 +156,12 @@
         </div>
     </header>
 
-    <!-- HERO -->
     <section class="hero">
         <div class="container hero-grid">
             <div class="hero-content">
                 <div class="status"><span class="dot"></span> AVAILABLE FOR WORK</div>
-                <h1>I build <span class="grad">AI & computer&nbsp;vision</span> systems that ship.</h1>
-                <p class="lead">Backend & AI developer with 4+ years turning hard problems — live camera analytics, generative bots, e-commerce automation — into working products.</p>
+                <h1>I build <span class="grad">AI &amp; computer&nbsp;vision</span> systems that ship.</h1>
+                <p class="lead">Backend &amp; AI developer with 4+ years turning hard problems — live camera analytics, generative bots, e-commerce automation — into working products.</p>
                 <div class="hero-cta">
                     <a href="#contact" class="btn-primary">Start a project</a>
                     <a href="#work" class="btn-ghost">See the work</a>
@@ -191,8 +183,8 @@
                     <div class="v">generative_ai_bots</div>
                     <div class="v">ecommerce_automation</div>
                     <div class="v">data_pipelines</div>
-                    <div><span class="p">$</span> <span class="c">ls ./live</span></div>
-                    <div class="m">mixora.market  fastyads  aivilon_cv</div>
+                    <div><span class="p">$</span> <span class="c">ls ./shipped</span></div>
+                    <div class="m">fastyads  mixora.market  cv_analytics  kangram</div>
                     <div><span class="p">$</span> <span class="ok">status: open for contracts</span></div>
                     <div><span class="p">$</span> <span class="cursor"></span></div>
                 </div>
@@ -200,7 +192,6 @@
         </div>
     </section>
 
-    <!-- WORK -->
     <section class="section" id="work">
         <div class="container">
             <div class="eyebrow">Selected work</div>
@@ -209,52 +200,62 @@
 
             <div class="proj-grid">
 
-                <!-- Aivilon flagship -->
                 <div class="proj flagship">
                     <div class="top">
                         <div>
-                            <div class="role">Computer Vision Engineer · Contract</div>
+                            <div class="role">Computer Vision Engineer · Contract · 2025</div>
                             <h3>Real-time camera analytics for retail</h3>
                         </div>
                         <span class="badge contract">CONTRACT</span>
                     </div>
                     <p>Built computer-vision pipelines on top of a food-service client&apos;s existing camera feeds. Three live systems running off raw RTSP streams: <strong>face-recognition attendance</strong> (logging staff clock-in times), <strong>automated product counting</strong> (tracking units assembled on the line), and <strong>presence tracking</strong> that flagged when a worker was out of frame past a set break limit and pushed a notification. Turning unstructured video into clean operational data.</p>
                     <div class="tags">
-                        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">RTSP streaming</span><span class="tag">Face recognition</span><span class="tag">Neural networks</span><span class="tag">Real-time alerts</span>
+                        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">face_recognition</span><span class="tag">RTSP streaming</span><span class="tag">Neural networks</span><span class="tag">Real-time alerts</span>
                     </div>
                 </div>
 
-                <!-- Mixora -->
+                <a href="https://fastyads.ai" target="_blank" rel="noopener" class="proj">
+                    <div class="top">
+                        <div>
+                            <div class="role">Full-Stack Developer · Solo · Current</div>
+                            <h3>FastyAds <span class="ext">↗ fastyads.ai</span></h3>
+                        </div>
+                        <span class="badge live">BUILDING</span>
+                    </div>
+                    <p>AI content platform for e-commerce — generates UGC-style photos, marketing videos, and copy from a product. Building the entire thing solo: frontend, backend, generation pipeline, token billing, and admin panel.</p>
+                    <div class="tags">
+                        <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">AI integration</span>
+                    </div>
+                </a>
+
                 <a href="https://mixora.market" target="_blank" rel="noopener" class="proj">
                     <div class="top">
                         <div>
-                            <div class="role">Founding Developer</div>
+                            <div class="role">Full-Stack Developer · Solo</div>
                             <h3>Mixora <span class="ext">↗ mixora.market</span></h3>
                         </div>
                         <span class="badge live">LIVE</span>
                     </div>
-                    <p>Custom apparel marketplace. Users design and customize t-shirts, hoodies, and sweatshirts in-browser; orders flow automatically to Printify for on-demand printing and fulfilment. Built the full path from the customizer to manufacturing.</p>
+                    <p>Custom apparel marketplace, built solo end-to-end. In-browser customizer for t-shirts, hoodies, and sweatshirts; orders flow automatically to Printify for on-demand printing and fulfilment — from design to manufacturing.</p>
                     <div class="tags">
-                        <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Printify API</span><span class="tag">Cloudinary</span>
+                        <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Printify API</span><span class="tag">Node.js</span>
                     </div>
                 </a>
 
-                <!-- FastyAds -->
-                <a href="#contact" class="proj">
+                <a href="https://t.me/KanGramBot" target="_blank" rel="noopener" class="proj">
                     <div class="top">
                         <div>
-                            <div class="role">Founding Developer · Current</div>
-                            <h3>FastyAds <span class="ext">AI ad generation</span></h3>
+                            <div class="role">Backend Developer · Consulting</div>
+                            <h3>KanGram <span class="ext">Telegram task tracker</span></h3>
                         </div>
-                        <span class="badge live">BUILDING</span>
+                        <span class="badge contract">CONSULTING</span>
                     </div>
-                    <p>An AI platform that turns a product into ready-to-run ad creatives — images and short video — from a single prompt. Building the generation pipeline and the product around it.</p>
+                    <p>Task-management system for Telegram groups. Designed the backend architecture, built a role-based access control (RBAC) model, and shipped it with Docker + CI/CD.</p>
                     <div class="tags">
-                        <span class="tag">Generative AI</span><span class="tag">OpenAI</span><span class="tag">Node.js</span><span class="tag">Automation</span>
+                        <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">TypeORM</span><span class="tag">Docker</span>
                     </div>
                 </a>
 
-                <!-- AI bot -->
                 <a href="#contact" class="proj">
                     <div class="top">
                         <div>
@@ -269,7 +270,6 @@
                     </div>
                 </a>
 
-                <!-- PDF pipeline -->
                 <a href="#contact" class="proj">
                     <div class="top">
                         <div>
@@ -284,7 +284,6 @@
                     </div>
                 </a>
 
-                <!-- Roblox -->
                 <a href="#contact" class="proj">
                     <div class="top">
                         <div>
@@ -303,7 +302,6 @@
         </div>
     </section>
 
-    <!-- SKILLS -->
     <section class="section" id="skills">
         <div class="container">
             <div class="eyebrow">Stack</div>
@@ -317,7 +315,7 @@
                 </div>
                 <div class="skill-card">
                     <h4>AI & Computer Vision</h4>
-                    <div class="items"><span class="tag">OpenCV</span><span class="tag">RTSP streaming</span><span class="tag">Face recognition</span><span class="tag">Neural networks</span><span class="tag">OpenAI API</span><span class="tag">Generative image / video</span></div>
+                    <div class="items"><span class="tag">OpenCV</span><span class="tag">RTSP streaming</span><span class="tag">face_recognition</span><span class="tag">Neural networks</span><span class="tag">AI model APIs</span><span class="tag">Generative image / video</span></div>
                 </div>
                 <div class="skill-card">
                     <h4>Backend & APIs</h4>
@@ -325,39 +323,50 @@
                 </div>
                 <div class="skill-card">
                     <h4>Frontend</h4>
-                    <div class="items"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">HTML / CSS</span></div>
+                    <div class="items"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span><span class="tag">HTML / CSS</span></div>
                 </div>
                 <div class="skill-card">
                     <h4>Data & Storage</h4>
-                    <div class="items"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Large-scale data processing</span></div>
+                    <div class="items"><span class="tag">PostgreSQL</span><span class="tag">TypeORM</span><span class="tag">MongoDB</span><span class="tag">Large-scale data processing</span></div>
                 </div>
                 <div class="skill-card">
                     <h4>Integrations & Infra</h4>
-                    <div class="items"><span class="tag">Printify API</span><span class="tag">Cloudinary</span><span class="tag">Payment systems</span><span class="tag">Docker</span><span class="tag">Linux</span></div>
+                    <div class="items"><span class="tag">Printify API</span><span class="tag">Payment systems</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Linux</span></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TIMELINE -->
     <section class="section" id="timeline">
         <div class="container">
             <div class="eyebrow">Timeline</div>
             <h2 class="section-heading">How I got here</h2>
-            <p class="section-sub">Self-taught, building real products since 2021. Mostly small teams and solo work — where you own the whole thing end to end.</p>
+            <p class="section-sub">Self-taught, building real products since 2021. Mostly solo and small-team work — where you own the whole thing end to end.</p>
 
             <div class="timeline">
                 <div class="tl-item">
-                    <div class="tl-date">2023 — Present</div>
-                    <h4>Mixora &amp; FastyAds</h4>
-                    <div class="sub">Founding Developer</div>
-                    <p>Core developer for two AI-driven products with small private teams: Mixora (live custom-apparel marketplace with automated Printify fulfilment) and FastyAds (AI ad-creative generation, in active development). Built the backends, integrations, and generation pipelines.</p>
+                    <div class="tl-date">Feb 2026 — Present</div>
+                    <h4>FastyAds</h4>
+                    <div class="sub">Full-Stack Developer · Solo</div>
+                    <p>Building an AI content-generation platform for e-commerce end to end — frontend, backend, generation pipeline, billing, and admin.</p>
                 </div>
                 <div class="tl-item">
-                    <div class="tl-date">2024</div>
+                    <div class="tl-date">Sep 2025 — Present</div>
+                    <h4>Mixora</h4>
+                    <div class="sub">Full-Stack Developer · Solo</div>
+                    <p>Built a custom-apparel marketplace with an in-browser customizer and automated Printify fulfilment — solo, backend to frontend.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">May 2025 — Aug 2025</div>
                     <h4>Aivilon — Computer Vision</h4>
                     <div class="sub">Contract Engineer</div>
                     <p>Delivered real-time computer-vision analytics on client camera feeds: face-recognition attendance, automated counting, and presence tracking with alerts — all on raw RTSP streams.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Apr 2024 — Present</div>
+                    <h4>KanGram</h4>
+                    <div class="sub">Backend Developer · Consulting</div>
+                    <p>Designed and shipped a Telegram task-management system with RBAC, deployed via Docker and CI/CD.</p>
                 </div>
                 <div class="tl-item">
                     <div class="tl-date">2021 — Present</div>
@@ -369,7 +378,6 @@
         </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="section contact" id="contact">
         <div class="container">
             <div class="eyebrow" style="display:inline-block;">Let&apos;s talk</div>
